@@ -51,7 +51,7 @@ class DemoScreenViewModel @Inject constructor() : ViewModel() {
                 PrintLogs.printInfo("url_q ->  " + url_q)
 
 
- 
+ // ok
 
 
                 var accessToken = "empty access token"
