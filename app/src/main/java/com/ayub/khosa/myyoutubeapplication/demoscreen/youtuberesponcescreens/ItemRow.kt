@@ -12,43 +12,71 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
+import androidx.hilt.navigation.compose.hiltViewModel
 import coil3.compose.AsyncImage
 import coil3.compose.rememberAsyncImagePainter
 import com.ayub.khosa.myyoutubeapplication.demoscreen.data.Item
+import com.ayub.khosa.myyoutubeapplication.vediodetail.VideoDetailScreenViewModel
+import com.ayub.khosa.myyoutubeapplication.vediodetail.youtubevideoresponcescreen.YoutubeVideoResponceScreen
 
 @Composable
 fun ItemRow(userImage: Item, onClick: () -> Unit) {
 
-
-    val videoId=userImage.id.videoId
+    val videoId = userImage.id.videoId
     Card(
         modifier = Modifier
             .fillMaxWidth()
             .clickable(onClick = onClick)
     ) {
-        Column(modifier = Modifier.padding(16.dp)) {
-            Text(text = userImage.etag, style = MaterialTheme.typography.titleMedium)
+
+        val viewModel: VideoDetailScreenViewModel = hiltViewModel()
+        viewModel.fetchVideo(videoId)
+        val uiState by viewModel.uiState.collectAsState()
+        if (uiState.youtubeVideoResponse != null) {
 
 
-            val thumbnailUrl = "https://img.youtube.com/vi/$videoId/hqdefault.jpg"
+            Column(modifier = Modifier.padding(16.dp)) {
+                uiState.youtubeVideoResponse?.items?.get(0)?.snippet.let {snippet ->
+                    snippet
+                    snippet?.title?.let {
+                        Text(
+                            text = "Title : "+it,
+                            style = MaterialTheme.typography.titleMedium
+                        )
+                    }
+                    snippet?.thumbnails?.high?.url?.let {
+                        AsyncImage(
+                            model = it,
+                            contentScale = ContentScale.Crop,
+                            contentDescription = "User avatar",
+                            modifier = Modifier.size(80.dp)
+                        )
+                    }
 
 
-            AsyncImage(
-                model = thumbnailUrl,
-                contentScale = ContentScale.Crop,
-                contentDescription = "User avatar",
-                modifier = Modifier.size(80.dp)
-            )
+                    snippet?.publishedAt?.let {
+                        Text(
+                            text = "publishedAt : "+it,
+                            style = MaterialTheme.typography.titleMedium
+                        )
+                    }
+
+                }
 
 
 
 
-            Text(text = "videoId  "+videoId)
 
 
+
+
+
+            }
         }
     }
 }

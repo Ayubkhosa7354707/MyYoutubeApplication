@@ -84,6 +84,10 @@ dependencies {
 
     implementation("com.google.code.gson:gson:2.15.0")
 
+    implementation("com.squareup.retrofit2:retrofit:2.11.0")
+    implementation("com.squareup.retrofit2:converter-gson:2.11.0")
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.8.1")
+
     implementation("com.google.apis:google-api-services-youtube:v3-rev20261204-2.9.4")
 // http ok
     implementation("com.squareup.okhttp3:okhttp:4.11.0")

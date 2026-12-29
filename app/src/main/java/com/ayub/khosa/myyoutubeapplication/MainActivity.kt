@@ -13,6 +13,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import com.ayub.khosa.myyoutubeapplication.demoscreen.DemoScreen
 import com.ayub.khosa.myyoutubeapplication.ui.theme.MyYoutubeApplicationTheme
+import com.ayub.khosa.myyoutubeapplication.vediodetail.VideoDetailScreen
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
@@ -27,7 +28,9 @@ class MainActivity : ComponentActivity() {
 //                        name = "Youtube Application",
 //                        modifier = Modifier.padding(innerPadding)
 //                    )
-                    DemoScreen(modifier = Modifier.padding(innerPadding))
+                     DemoScreen(modifier = Modifier.padding(innerPadding))
+
+//                    VideoDetailScreen(modifier = Modifier.padding(innerPadding))
                 }
             }
         }

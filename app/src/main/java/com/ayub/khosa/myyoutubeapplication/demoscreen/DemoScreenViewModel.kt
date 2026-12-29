@@ -51,16 +51,7 @@ class DemoScreenViewModel @Inject constructor() : ViewModel() {
                 PrintLogs.printInfo("url_q ->  " + url_q)
 
 
-                val url1 = "https://dummyjson.com/products/category/smartphones"
-
-                val client = OkHttpClient()
-                val request = Request.Builder()
-                    .url(url1)
-                    .build()
-                val response1 = client.newCall(request).execute()
-                val responseBody = response1.body?.string()
-
-                PrintLogs.printInfo("response -> " + responseBody)
+ 
 
 
                 var accessToken = "empty access token"
