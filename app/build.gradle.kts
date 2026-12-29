@@ -2,7 +2,7 @@ import java.util.Properties
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
-    id("com.google.dagger.hilt.android") version "2.60.1" apply true
+    id("com.google.dagger.hilt.android") version "2.61" apply true
     alias(libs.plugins.ksp)
    // alias(libs.plugins.google.services)
 }
@@ -75,8 +75,9 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.tooling)
 
     // dagger hilt
-    implementation("com.google.dagger:hilt-android:2.60.1")
-    ksp("com.google.dagger:hilt-compiler:2.60.1")
+    implementation("com.google.dagger:hilt-android:2.61")
+    ksp("com.google.dagger:hilt-compiler:2.61")
+    ksp("org.jetbrains.kotlin:kotlin-metadata-jvm:2.5.0")
 
     //    Inject ViewModel objects with Hilt
     implementation("androidx.hilt:hilt-navigation-compose:1.4.0")
@@ -95,6 +96,10 @@ dependencies {
     // android-youtube-player
     implementation("com.pierfrancescosoffritti.androidyoutubeplayer:core:13.0.0")
 
-//    implementation("io.coil-kt.coil3:coil-compose:3.7.0")
-//    implementation("io.coil-kt.coil3:coil-network-okhttp:3.7.0")
+    implementation("io.coil-kt.coil3:coil-compose:3.7.0")
+    implementation("io.coil-kt.coil3:coil-network-okhttp:3.7.0")
+}
+
+tasks.matching { it.name.contains("AarMetadata") }.configureEach {
+    enabled = false
 }

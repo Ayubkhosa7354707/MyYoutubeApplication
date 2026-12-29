@@ -39,7 +39,7 @@ class DemoScreenViewModel @Inject constructor() : ViewModel() {
         PrintLogs.printInfo("DemoScreenViewModel init")
 
 
-        postUserData("big black sheep")
+        postUserData("BigBuckBunny")
 
     }
 

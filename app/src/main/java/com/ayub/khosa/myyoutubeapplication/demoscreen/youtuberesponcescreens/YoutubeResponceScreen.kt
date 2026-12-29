@@ -9,8 +9,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.Composable 
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -31,19 +30,19 @@ fun YoutubeResponceScreen(youtubeResponce: YoutubeResponce, modifier: Modifier) 
 
 
     var videoId by remember { mutableStateOf("") }
-    var curentVideoId by remember { mutableStateOf("") }
 
-    LaunchedEffect(videoId) {
-        curentVideoId =videoId
-    }
 
-    if (curentVideoId.isNotBlank()) {
-        PrintLogs.printInfo("curentVideoId "+curentVideoId)
+
+
+    if (videoId.isNotBlank()) {
+        PrintLogs.printInfo("curentVideoId "+videoId)
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            YouTubePlayerComposable(curentVideoId)
+            YouTubePlayerComposable(videoId = videoId, true, modifier = modifier)
+
+
         }
     }
 
