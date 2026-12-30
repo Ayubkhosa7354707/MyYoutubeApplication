@@ -5,6 +5,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.ayub.khosa.myyoutubeapplication.demoscreen.data.YoutubeResponce
 import com.ayub.khosa.myyoutubeapplication.utils.PrintLogs
+import com.ayub.khosa.myyoutubeapplication.vediodetail.data.VideoItem
+import com.ayub.khosa.myyoutubeapplication.vediodetail.data.YouTubeVideoResponse
 import com.google.api.services.youtube.YouTubeScopes
 import com.google.auth.oauth2.GoogleCredentials
 import com.google.gson.Gson
@@ -16,14 +18,10 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import okhttp3.Call
-import okhttp3.Callback
 import okhttp3.OkHttpClient
 import okhttp3.Protocol
 import okhttp3.Request
-import okhttp3.Response
 import java.io.ByteArrayInputStream
-import java.io.IOException
 import java.io.InputStream
 import java.nio.charset.StandardCharsets
 import javax.inject.Inject
@@ -32,8 +30,9 @@ import org.json.JSONException
 @HiltViewModel
 class DemoScreenViewModel @Inject constructor() : ViewModel() {
 
-    private val _uiState = MutableStateFlow(SettingUiState())
-    val uiState: StateFlow<SettingUiState> = _uiState.asStateFlow()
+    private val _uiState = MutableStateFlow(DemoUiState())
+    val uiState: StateFlow<DemoUiState> = _uiState.asStateFlow()
+
 
     init {
         PrintLogs.printInfo("DemoScreenViewModel init")
@@ -51,7 +50,7 @@ class DemoScreenViewModel @Inject constructor() : ViewModel() {
                 PrintLogs.printInfo("url_q ->  " + url_q)
 
 
- // ok
+                // ok
 
 
                 var accessToken = "empty access token"
@@ -71,7 +70,7 @@ class DemoScreenViewModel @Inject constructor() : ViewModel() {
                                 "  \"client_x509_cert_url\": \"https://www.googleapis.com/robot/v1/metadata/x509/muhammad-ayub-aslam%40myyoutubeapplication-485715.iam.gserviceaccount.com\",\n" +
                                 "  \"universe_domain\": \"googleapis.com\"\n" +
                                 "}"
-                        PrintLogs.printInfo("  credentials.json ->  " + jsonString)
+                        //   PrintLogs.printInfo("  credentials.json ->  " + jsonString)
                         var stream: InputStream =
                             ByteArrayInputStream(jsonString.toByteArray(StandardCharsets.UTF_8))
 
@@ -84,7 +83,7 @@ class DemoScreenViewModel @Inject constructor() : ViewModel() {
                             .createScoped(scopes)
                         credentials.refreshIfExpired()
 
-                        PrintLogs.printInfo("Google Access Token   -> " + credentials.accessToken.tokenValue)
+                        //    PrintLogs.printInfo("Google Access Token   -> " + credentials.accessToken.tokenValue)
                         accessToken = credentials.accessToken.tokenValue // This is the result
 
                     } catch (e: Exception) {
@@ -96,6 +95,8 @@ class DemoScreenViewModel @Inject constructor() : ViewModel() {
 
 
                 PrintLogs.printInfo("Google Access Token: $accessToken")
+
+                var finalList: List<VedioidandVedioItem> = emptyList()
 
 
                 val deferredResult1 = async(Dispatchers.IO) {
@@ -122,50 +123,100 @@ class DemoScreenViewModel @Inject constructor() : ViewModel() {
                                 .addHeader("Authorization", "Bearer $accessToken")
                                 .addHeader("Content-Type", "application/json")
                                 .build()
-                            val call = client.newCall(request)
-                            call.enqueue(object : Callback {
-                                override fun onFailure(call: Call, e: IOException) {
-                                    e.printStackTrace()
-                                    PrintLogs.printInfo(" onFailure  " + e.message)
-                                }
-
-                                override fun onResponse(
-                                    call: Call,
-                                    response: Response
-                                ) {
-                                    PrintLogs.printInfo(" response -> " + response.toString())
-                                    if (response.isSuccessful) {
-                                        PrintLogs.printInfo(" response.isSuccessful ")
-                                        PrintLogs.printInfo(" response body -> " + response.body)
-                                        // Inside your Retrofit/OkHttp callback or coroutine:
-                                        val jsonString: String? = response.body?.string()
-                                        PrintLogs.printInfo(" response body jsonString -> " + jsonString)
-
-                                        try {
-                                            val gson = Gson()
-                                            val youtuberesponce: YoutubeResponce? = gson.fromJson(
-                                                jsonString,
-                                                YoutubeResponce::class.java
-                                            )
-
-                                            _uiState.update { SettingUiState(youtuberesponce) }
+                            val response = client.newCall(request).execute()
 
 
-                                        } catch (e: JSONException) {
-                                            PrintLogs.printE("JSON parsing error: ${e.message}")
-                                            e.printStackTrace()
+                            //  PrintLogs.printInfo(" response -> " + response.toString())
+
+                            if (response.isSuccessful) {
+                                PrintLogs.printInfo(" response.isSuccessful ")
+                                //    PrintLogs.printInfo(" response body -> " + response.body)
+                                // Inside your Retrofit/OkHttp callback or coroutine:
+                                val jsonString: String? = response.body?.string()
+                                //   PrintLogs.printInfo(" response body jsonString -> " + jsonString)
+
+                                try {
+                                    val gson = Gson()
+                                    val youtuberesponce: YoutubeResponce? = gson.fromJson(
+                                        jsonString,
+                                        YoutubeResponce::class.java
+
+                                    )
+
+
+
+                                    youtuberesponce?.items?.forEach { item ->
+
+                                        val videoId = item.id?.videoId
+                                        if (videoId != null) {
+                                            val url1 =
+                                                "https://www.googleapis.com/youtube/v3/videos?part=snippet,statistics&id=$videoId&key=$key"
+
+                                            //  val encoded = Uri.encode(url)
+
+                                            val request1 = Request.Builder()
+                                                .url(url1)
+                                                .addHeader("Authorization", "Bearer $accessToken")
+                                                .addHeader("Content-Type", "application/json")
+                                                .build()
+                                            val response1 = client.newCall(request1).execute()
+                                            //   PrintLogs.printInfo(" response1 -> " + response1.toString())
+
+                                            if (response1.isSuccessful) {
+                                           //     PrintLogs.printInfo(" response1.isSuccessful ")
+                                                //     PrintLogs.printInfo(" response1 body -> " + response1.body)
+                                                val jsonString1: String? = response1.body?.string()
+                                                //    PrintLogs.printInfo(" response1 body jsonString1 -> " + jsonString1)
+                                                val youtubeVideoResponse: YouTubeVideoResponse =
+                                                    gson.fromJson(
+                                                        jsonString1,
+                                                        YouTubeVideoResponse::class.java
+                                                    )
+
+                                                val myvideo: VideoItem? =
+                                                    youtubeVideoResponse.items?.firstOrNull()
+                                                //    PrintLogs.printInfo("myvideo -> " + myvideo)
+                                                if (myvideo != null) {
+                                                    val vedioidandVedioItem =
+                                                        VedioidandVedioItem(videoId, myvideo)
+                                                    val anotherList: List<VedioidandVedioItem> =
+                                                        listOf(
+                                                            VedioidandVedioItem(
+                                                                videoId,
+                                                                myvideo
+                                                            )
+                                                        )
+                                                    finalList = finalList + anotherList
+
+                                                } else {
+                                                    PrintLogs.printInfo("myvideo -> null ")
+                                                }
+//                                                youtubeVideoResponse.items?.forEach { video ->
+//
+//                                                    PrintLogs.printInfo("Title: ${video.snippet?.title}")
+//                                                    PrintLogs.printInfo("Channel: ${video.snippet?.channelTitle}")
+//                                                    PrintLogs.printInfo("Views: ${video.statistics?.viewCount}")
+//                                                    PrintLogs.printInfo("Thumbnail: ${video.snippet?.thumbnails?.high}")
+//                                                }
+
+
+                                            }
+
+
+                                        } else {
+                                            PrintLogs.printE("videoId is null")
                                         }
 
 
-
-                                        PrintLogs.printInfo(" -------------- ")
-
-                                    } else {
-                                        PrintLogs.printInfo(" response.isSuccessful not ")
                                     }
+
+
+                                } catch (e: JSONException) {
+                                    PrintLogs.printE("JSON parsing error: ${e.message}")
+                                    e.printStackTrace()
                                 }
 
-                            })
+                            }
 
                         }
                     } catch (e: Exception) {
@@ -174,6 +225,10 @@ class DemoScreenViewModel @Inject constructor() : ViewModel() {
                     }
                 }
                 deferredResult1.await()
+             //   PrintLogs.printInfo(" finalList " + finalList.size)
+                val demoUiState =
+                    DemoUiState(finalList)
+                _uiState.update { demoUiState }
 
 
             } catch (e: Exception) {
@@ -190,7 +245,13 @@ class DemoScreenViewModel @Inject constructor() : ViewModel() {
 
 }
 
-data class SettingUiState(
 
-    val youtubeResponce: YoutubeResponce? = null,
+data class DemoUiState(
+
+    val list: List<VedioidandVedioItem> = emptyList(),
+)
+
+data class VedioidandVedioItem(
+    val vedioid: String = "",
+    val vedioItem: VideoItem? = null,
 )
