@@ -21,7 +21,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -32,13 +31,12 @@ import com.ayub.khosa.myyoutubeapplication.demoscreen.youtuberesponcescreens.You
 @Composable
 fun DemoScreen(viewModel: DemoScreenViewModel = hiltViewModel(), modifier: Modifier) {
 
-    var query by remember { mutableStateOf("") }
     val uiState by viewModel.uiState.collectAsState()
+    var query by remember { mutableStateOf("") }
 
-//    uiState.youtubeResponce?.items
 
     Column(
-        modifier = Modifier.fillMaxSize(),
+        modifier = modifier.fillMaxSize(),
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
@@ -59,7 +57,7 @@ fun DemoScreen(viewModel: DemoScreenViewModel = hiltViewModel(), modifier: Modif
             OutlinedTextField(
                 value = query,
                 onValueChange = { query = it },
-                label = { Text("Search books") },
+                label = { Text("Search Vedio") },
                 singleLine = true,
                 modifier = Modifier.weight(1f)
             )
@@ -73,11 +71,19 @@ fun DemoScreen(viewModel: DemoScreenViewModel = hiltViewModel(), modifier: Modif
                 Text("Search")
             }
         }
-        Spacer(modifier = Modifier.width(8.dp))
-        if (uiState.youtubeResponce != null) {
-            YoutubeResponceScreen(youtubeResponce = uiState.youtubeResponce!!, modifier = modifier)
-        }
 
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+
+            if (uiState.list.isNotEmpty()) {
+                YoutubeResponceScreen(
+                    modifier = modifier,
+                    youtubeVideoResponse = uiState.list,
+                    )
+            }
+        }
 
     }
 }

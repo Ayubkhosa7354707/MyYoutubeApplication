@@ -21,30 +21,17 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.ayub.khosa.myyoutubeapplication.demoscreen.data.YoutubeResponce
+import com.ayub.khosa.myyoutubeapplication.demoscreen.VedioidandVedioItem
 import com.ayub.khosa.myyoutubeapplication.demoscreen.youtuberesponcescreens.player.YouTubePlayerComposable
 import com.ayub.khosa.myyoutubeapplication.utils.PrintLogs
 
 @Composable
-fun YoutubeResponceScreen(youtubeResponce: YoutubeResponce, modifier: Modifier) {
-
+fun YoutubeResponceScreen(
+    modifier: Modifier,
+    youtubeVideoResponse: List<VedioidandVedioItem>, 
+) {
 
     var videoId by remember { mutableStateOf("") }
-
-
-
-
-    if (videoId.isNotBlank()) {
-        PrintLogs.printInfo("curentVideoId "+videoId)
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            YouTubePlayerComposable(videoId = videoId, true, modifier = modifier)
-
-
-        }
-    }
 
     Column(
         modifier = Modifier.fillMaxSize(),
@@ -52,34 +39,29 @@ fun YoutubeResponceScreen(youtubeResponce: YoutubeResponce, modifier: Modifier) 
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
 
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Text(
-                text = "etag " + youtubeResponce.etag,
-                fontSize = 30.sp,
-                fontFamily = FontFamily.SansSerif,
-                color = Color.Blue,
-                style = MaterialTheme.typography.titleMedium,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
-            Spacer(modifier = Modifier.width(8.dp))
+        if (videoId.isNotBlank()) {
+            PrintLogs.printInfo("curentVideoId "+videoId)
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                YouTubePlayerComposable(videoId = videoId, true, modifier = modifier)
+            }
         }
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically
         ) {
 
-            var itemslist = youtubeResponce.items
+            var itemslist = youtubeVideoResponse
 
             if (itemslist.size > 0) {
 
                 ItemListScreen(
                     items = itemslist,
                     onUserClick = { user ->
-                        videoId = user.id.videoId
+
+                        videoId = user.vedioid
                     },
                     modifier = modifier
                 )
