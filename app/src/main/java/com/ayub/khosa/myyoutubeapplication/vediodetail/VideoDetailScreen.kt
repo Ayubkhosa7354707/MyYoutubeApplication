@@ -18,7 +18,6 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
-import com.ayub.khosa.myyoutubeapplication.utils.PrintLogs
 import com.ayub.khosa.myyoutubeapplication.vediodetail.youtubevideoresponcescreen.YoutubeVideoResponceScreen
 
 

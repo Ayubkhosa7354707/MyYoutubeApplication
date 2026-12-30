@@ -13,13 +13,13 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.ayub.khosa.myyoutubeapplication.demoscreen.data.Item
+import com.ayub.khosa.myyoutubeapplication.demoscreen.VedioidandVedioItem
 
 @Composable
 fun ItemListScreen(
-    items: List<Item>,
+    items: List<VedioidandVedioItem>,
     modifier: Modifier = Modifier,
-    onUserClick: (Item) -> Unit
+    onUserClick: (VedioidandVedioItem) -> Unit
 ) {
 
     LazyColumn(
@@ -39,7 +39,7 @@ fun ItemListScreen(
         // Dynamic list items
         items(
             items = items,
-            key = { user -> user.etag } // Keeps scroll position & animations intact
+            key = { user -> user.vedioid } // Keeps scroll position & animations intact
         ) { user ->
             ItemRow(
                 userImage = user,
