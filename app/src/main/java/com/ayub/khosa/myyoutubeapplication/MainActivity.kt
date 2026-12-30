@@ -29,7 +29,7 @@ class MainActivity : ComponentActivity() {
 //                        modifier = Modifier.padding(innerPadding)
 //                    )
                      DemoScreen(modifier = Modifier.padding(innerPadding))
-// ok
+
 //                    VideoDetailScreen(modifier = Modifier.padding(innerPadding))
                 }
             }
